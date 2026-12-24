@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#17212b">
 <title>Taller CAD 3D v47</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Arial;background:#eef1f4;color:#17212b;overflow:hidden}header{height:48px;background:#17212b;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-weight:700}#app{height:calc(100% - 48px);display:flex;flex-direction:column;min-height:0}aside{width:100%;max-width:none;height:150px;flex:0 0 150px;background:#fff;border-bottom:1px solid #ccd3da;padding:6px;display:flex;flex-direction:row;gap:8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-snap-type:none;scroll-behavior:auto;cursor:grab}main{flex:1;position:relative;min-width:0;min-height:0}#view{width:100%;height:100%;display:block;touch-action:none}.group{flex:0 0 150px;min-width:150px;height:100%;scroll-snap-align:start;border:1px solid #e1e5e9;border-radius:7px;padding:6px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-x pan-y}.group b{font-size:12px;color:#526170;display:block;margin:0 0 6px}button,select,input{font:inherit}button{border:1px solid #c7d0d8;background:#f7f9fb;border-radius:7px;padding:7px 5px;margin:2px 0;width:100%;font-size:11px;color:#17212b}button.primary{background:#1769aa;color:white;border-color:#1769aa}button.active{background:#d8ebfb;border-color:#3989c8}label{font-size:10px;display:block;margin:4px 0 2px;color:#536170}input,select{width:100%;padding:6px;border:1px solid #c7d0d8;border-radius:6px;background:white;font-size:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.hint{position:absolute;left:8px;right:8px;bottom:8px;background:#ffffffdf;border:1px solid #d7dfe6;border-radius:8px;padding:7px;font-size:11px;pointer-events:none}#status{flex:0 0 155px;width:155px;align-self:stretch;font-size:11px;color:#5c6975;min-height:0;padding:8px;border:1px solid #e1e5e9;border-radius:7px;overflow:auto}.topbar{display:flex;gap:4px}.topbar button{width:auto;flex:1}.hidden{display:none}@media(max-width:600px){aside{height:112px;flex-basis:112px;padding:3px;gap:4px}.group{flex-basis:126px;min-width:126px;padding:4px}.group b{font-size:11px}button{font-size:10px;padding:6px 3px}label{font-size:10px}input,select{font-size:12px}.hint{font-size:10px}}
@@ -328,4 +330,13 @@ document.querySelector('#projectDelete').onclick=()=>deleteProject().catch(e=>{c
 setInterval(()=>{if(currentProjectId)saveProject().catch(()=>{});},20000);
 window.addEventListener('pagehide',()=>{if(currentProjectId){try{const req=indexedDB.open(PROJECT_DB,1);req.onsuccess=()=>{const db=req.result;if(db.objectStoreNames.contains(PROJECT_STORE)){const tx=db.transaction(PROJECT_STORE,'readwrite');tx.objectStore(PROJECT_STORE).put({id:currentProjectId,name:currentProjectName,updatedAt:new Date().toISOString(),data:projectSnapshot()});tx.oncomplete=()=>db.close();}};}catch(e){}}});
 
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(error => console.error("No se pudo registrar el Service Worker:", error));
+  });
+}
+</script>
+</body></html>
